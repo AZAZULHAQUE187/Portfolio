@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Portfolio Website
 
 A modern, responsive portfolio website built with React, Vite, and Tailwind CSS.
@@ -98,3 +99,6 @@ Your Name - [your.email@example.com](mailto:your.email@example.com)
 
 Project Link: [https://github.com/yourusername/portfolio](https://github.com/yourusername/portfolio)
 
+=======
+# Portfolio
+>>>>>>> e91f2da60039625b6762b1f811743143f5ac048f
