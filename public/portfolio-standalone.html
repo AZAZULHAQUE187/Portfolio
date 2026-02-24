@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Your Name</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#8b5cf6',
+                        dark: '#0f172a',
+                        'dark-light': '#1e293b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #0ea5e9, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glow {
+            text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(14, 165, 233, 0.2);
+        }
+        .skill-bar {
+            animation: fillBar 1.5s ease-out;
+        }
+        @keyframes fillBar {
+            from { width: 0; }
+            to { width: 85%; }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .backdrop-blur {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="text-2xl font-bold text-gradient">Portfolio</div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#home" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-blue-500/30 hover:border-blue-400 hover:bg-blue-500/10 transition-all duration-300 group">
+                        <i class="fas fa-home text-blue-400 group-hover:text-blue-300 transition-colors"></i>
+                        <span class="text-blue-300 group-hover:text-blue-200 transition-colors font-medium">Home</span>
+                    </a>
+                    <a href="#about" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-500/30 hover:border-emerald-400 hover:bg-emerald-500/10 transition-all duration-300 group">
+                        <i class="fas fa-user text-emerald-400 group-hover:text-emerald-300 transition-colors"></i>
+                        <span class="text-emerald-300 group-hover:text-emerald-200 transition-colors font-medium">About</span>
+                    </a>
+                    <a href="#skills" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-orange-500/30 hover:border-orange-400 hover:bg-orange-500/10 transition-all duration-300 group">
+                        <i class="fas fa-code text-orange-400 group-hover:text-orange-300 transition-colors"></i>
+                        <span class="text-orange-300 group-hover:text-orange-200 transition-colors font-medium">Skills</span>
+                    </a>
+                    <a href="#achievements" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-yellow-500/30 hover:border-yellow-400 hover:bg-yellow-500/10 transition-all duration-300 group">
+                        <i class="fas fa-trophy text-yellow-400 group-hover:text-yellow-300 transition-colors"></i>
+                        <span class="text-yellow-300 group-hover:text-yellow-200 transition-colors font-medium">Achievements</span>
+                    </a>
+                    <a href="#projects" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-green-500/30 hover:border-green-400 hover:bg-green-500/10 transition-all duration-300 group">
+                        <i class="fas fa-project-diagram text-green-400 group-hover:text-green-300 transition-colors"></i>
+                        <span class="text-green-300 group-hover:text-green-200 transition-colors font-medium">Projects</span>
+                    </a>
+                    <a href="#contact" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-purple-500/30 hover:border-purple-400 hover:bg-purple-500/10 transition-all duration-300 group">
+                        <i class="fas fa-envelope text-purple-400 group-hover:text-purple-300 transition-colors"></i>
+                        <span class="text-purple-300 group-hover:text-purple-200 transition-colors font-medium">Contact</span>
+                    </a>
+                    <a href="#resume" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-500/30 hover:border-gray-400 hover:bg-gray-500/10 transition-all duration-300 group">
+                        <i class="fas fa-file-pdf text-gray-400 group-hover:text-gray-300 transition-colors"></i>
+                        <span class="text-gray-300 group-hover:text-gray-200 transition-colors font-medium">Download CV</span>
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-primary">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-light">
+            <div class="px-2 pt-2 pb-3 space-y-2">
+                <a href="#home" class="flex items-center gap-2 px-3 py-2 text-blue-300 hover:text-blue-200 hover:bg-blue-500/10 transition-colors rounded-lg border border-blue-500/30 hover:border-blue-400">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#about" class="flex items-center gap-2 px-3 py-2 text-emerald-300 hover:text-emerald-200 hover:bg-emerald-500/10 transition-colors rounded-lg border border-emerald-500/30 hover:border-emerald-400">
+                    <i class="fas fa-user"></i>
+                    <span>About</span>
+                </a>
+                <a href="#skills" class="flex items-center gap-2 px-3 py-2 text-orange-300 hover:text-orange-200 hover:bg-orange-500/10 transition-colors rounded-lg border border-orange-500/30 hover:border-orange-400">
+                    <i class="fas fa-code"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="#achievements" class="flex items-center gap-2 px-3 py-2 text-yellow-300 hover:text-yellow-200 hover:bg-yellow-500/10 transition-colors rounded-lg border border-yellow-500/30 hover:border-yellow-400">
+                    <i class="fas fa-trophy"></i>
+                    <span>Achievements</span>
+                </a>
+                <a href="#projects" class="flex items-center gap-2 px-3 py-2 text-green-300 hover:text-green-200 hover:bg-green-500/10 transition-colors rounded-lg border border-green-500/30 hover:border-green-400">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#contact" class="flex items-center gap-2 px-3 py-2 text-purple-300 hover:text-purple-200 hover:bg-purple-500/10 transition-colors rounded-lg border border-purple-500/30 hover:border-purple-400">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+                <a href="#resume" class="flex items-center gap-2 px-3 py-2 text-gray-300 hover:text-gray-200 hover:bg-gray-500/10 transition-colors rounded-lg border border-gray-500/30 hover:border-gray-400">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Download CV</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute w-96 h-96 -top-48 -left-48 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute w-96 h-96 -bottom-48 -right-48 bg-secondary/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 700ms;"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+            <div class="text-center">
+                <h2 class="text-primary text-lg md:text-xl mb-4 font-semibold animate-slideInLeft" style="animation-delay: 0s;">Hi, I'm</h2>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 text-gradient glow animate-bounceIn" style="animation-delay: 0.2s;">AZAZUL HAQUE</h1>
+                <p class="text-xl md:text-2xl lg:text-3xl text-gray-300 mb-8 animate-slideInRight" style="animation-delay: 0.4s;">Computer Science Student | AI/ML Enthusiast | Web Developer</p>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-12 text-lg animate-fadeIn" style="animation-delay: 0.6s;">
+                    Passionate Computer Science student specializing in AI/ML, Web Development, and Data Science. Building innovative solutions with modern technologies.
+                </p>
+                <div class="flex justify-center gap-6 mb-12 animate-fadeIn" style="animation-delay: 0.8s;">
+                    <a href="https://github.com" class="text-gray-300 hover:text-primary transition-colors duration-300 hover:scale-110 transform animate-pulse-slow hover:rotate-12">
+                        <i class="fab fa-github text-3xl"></i>
+                    </a>
+                    <a href="https://linkedin.com" class="text-gray-300 hover:text-primary transition-colors duration-300 hover:scale-110 transform animate-pulse-slow hover:-rotate-12">
+                        <i class="fab fa-linkedin text-3xl"></i>
+                    </a>
+                    <a href="#contact" class="text-gray-300 hover:text-primary transition-colors duration-300 hover:scale-110 transform animate-pulse-slow hover:rotate-12">
+                        <i class="fas fa-envelope text-3xl"></i>
+                    </a>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fadeIn" style="animation-delay: 1s;">
+                    <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 animate-wiggle">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-3 border-2 border-primary rounded-full text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 animate-wiggle">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-float">
+            <div class="w-6 h-10 border-2 border-primary rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-primary rounded-full mt-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-br from-emerald-900 via-teal-900 to-cyan-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">About <span class="text-gradient">Me</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-12"></div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-lg blur opacity-25"></div>
+                    <div class="relative bg-dark-light rounded-lg overflow-hidden aspect-square">
+                        <div class="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+                            <div class="text-9xl">👨‍💻</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        I'm a passionate Computer Science student at Centurion University of Technology and Management, specializing in AI/ML, Web Development, and Data Science. Currently pursuing B.Tech in Computer Science and Engineering with a CGPA of 8.0.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        My expertise spans across Python, Java, Machine Learning frameworks like TensorFlow and PyTorch, and modern web technologies. I've completed internships in Front-end Web Development and have certifications from Cisco Academy and GeeksforGeeks.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        I'm passionate about building innovative solutions using AI/ML, computer vision, and web technologies. My projects include text/image summarization, satellite image segmentation, and secure online voting systems.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-6">
+                        <div class="text-center p-6 bg-dark rounded-lg border border-primary/20">
+                            <div class="text-4xl font-bold text-gradient mb-2">8.0</div>
+                            <div class="text-gray-400">CGPA</div>
+                        </div>
+                        <div class="text-center p-6 bg-dark rounded-lg border border-secondary/20">
+                            <div class="text-4xl font-bold text-gradient mb-2">3+</div>
+                            <div class="text-gray-400">Major Projects</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gradient-to-br from-orange-900 via-red-900 to-pink-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">My <span class="text-gradient">Skills</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-12"></div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Programming Languages -->
+                <div class="bg-dark-light rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-gradient">Programming Languages</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <i class="fab fa-python text-4xl text-[#3776AB] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">Python</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <i class="fab fa-java text-4xl text-[#ED8B00] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">Java</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <i class="fas fa-code text-4xl text-[#A8B9CC] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">C Programming</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- AI/ML & Data Science -->
+                <div class="bg-dark-light rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-gradient">AI/ML & Data Science</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <i class="fas fa-brain text-4xl text-[#FF6F00] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">TensorFlow</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <i class="fas fa-project-diagram text-4xl text-[#EE4C2C] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">PyTorch</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <i class="fas fa-chart-line text-4xl text-[#F7931E] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">Scikit-learn</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Web Development -->
+                <div class="bg-dark-light rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <h3 class="text-2xl font-bold mb-6 text-gradient">Web Development</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <i class="fab fa-html5 text-4xl text-[#E34F26] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">HTML/CSS</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <i class="fab fa-js text-4xl text-[#F7DF1E] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">JavaScript</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <i class="fab fa-wordpress text-4xl text-[#21759B] group-hover:scale-110 transition-transform"></i>
+                            <div class="flex-1">
+                                <div class="text-gray-300 font-medium mb-2">WordPress</div>
+                                <div class="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
+                                    <div class="skill-bar h-full bg-gradient-to-r from-primary to-secondary rounded-full" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 bg-gradient-to-br from-yellow-900 via-amber-900 to-orange-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">My <span class="text-gradient">Achievements</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-12"></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Achievement 1 -->
+                <div class="bg-dark rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-certificate text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Python Essentials Certificate</h3>
+                        <p class="text-gray-400 mb-4">Cisco Academy</p>
+                        <p class="text-gray-300 text-sm">Completed foundational training in Python programming through Cisco Networking Academy, gaining essential programming skills.</p>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">2024</span>
+                        </div>
+                        <div class="mt-4">
+                            <a href="https://drive.google.com/file/d/1Ruq9vbBN5UU0IW4fvKVCu7nxSss_ZShX/view?usp=drive_link" target="_blank" class="text-primary hover:text-secondary transition-colors duration-300 font-medium flex items-center justify-center gap-2">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievement 2 -->
+                <div class="bg-dark rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Code Tantra</h3>
+                        <p class="text-gray-400 mb-4">Data Structures & Algorithms</p>
+                        <p class="text-gray-300 text-sm">Gained practical knowledge of Data Structures and Algorithms using C language via CodeTantra platform.</p>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full border border-secondary/20">2023</span>
+                        </div>
+                        <div class="mt-4">
+                            <a href="https://drive.google.com/file/d/1lyW1VBdQ1aNkzACuKZsKgypsBr8m99U3/view?usp=drive_link" target="_blank" class="text-primary hover:text-secondary transition-colors duration-300 font-medium flex items-center justify-center gap-2">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievement 3 -->
+                <div class="bg-dark rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-briefcase text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Front-end Web Development</h3>
+                        <p class="text-gray-400 mb-4">AppixHub Internship</p>
+                        <p class="text-gray-300 text-sm">Completed a Front-end Web Development internship at AppixHub, gaining hands-on experience in building responsive and interactive web interfaces.</p>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">2025</span>
+                        </div>
+                        <div class="mt-4">
+                            <a href="https://drive.google.com/file/d/1nx27Tgk58OX8uok_VH3t0jT0HIOH4f7f/view?usp=drive_link" target="_blank" class="text-primary hover:text-secondary transition-colors duration-300 font-medium flex items-center justify-center gap-2">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievement 4 -->
+                <div class="bg-dark rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-globe text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gradient">International Conference</h3>
+                        <p class="text-gray-400 mb-4">Academic Conference</p>
+                        <p class="text-gray-300 text-sm">Participated and received certification in an international-level academic conference, expanding knowledge in computer science.</p>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full border border-secondary/20">2024</span>
+                        </div>
+                        <div class="mt-4">
+                            <a href="https://drive.google.com/file/d/1lN9jkZLbGZZivNdIfDzstycInByhnhvu/view?usp=drive_link" target="_blank" class="text-primary hover:text-secondary transition-colors duration-300 font-medium flex items-center justify-center gap-2">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievement 5 -->
+                <div class="bg-dark rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gradient">GeeksforGeeks</h3>
+                        <p class="text-gray-400 mb-4">DSA Course Completion</p>
+                        <p class="text-gray-300 text-sm">Completed a course on Basic to Advanced Data Structures and Algorithms from GeeksforGeeks, enhancing problem-solving and programming skills.</p>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">2025</span>
+                        </div>
+                        <div class="mt-4">
+                            <a href="https://drive.google.com/file/d/1LQLiE0GJ6SN_hRL10zUMtq2fz83sRDhQ/view?usp=drive_link" target="_blank" class="text-primary hover:text-secondary transition-colors duration-300 font-medium flex items-center justify-center gap-2">
+                                <i class="fas fa-external-link-alt"></i> View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Achievement 6 -->
+                <div class="bg-dark rounded-xl p-8 border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-trophy text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Academic Excellence</h3>
+                        <p class="text-gray-400 mb-4">CGPA 8.0</p>
+                        <p class="text-gray-300 text-sm">Maintaining excellent academic performance with a CGPA of 8.0 in B.Tech Computer Science and Engineering at Centurion University.</p>
+                        <div class="mt-4">
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full border border-secondary/20">2022-26</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gradient-to-br from-green-900 via-emerald-900 to-teal-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Featured <span class="text-gradient">Projects</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-12"></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-dark rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-primary/30 to-secondary/30">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" alt="Text and Image Summarization" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Text and Image Summarization</h3>
+                        <p class="text-gray-400 mb-4">Built a Flask-based web application integrating BERT, SBERT, GPT, TEXTRANK for automated text and image summarization from diverse data sources.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">Flask</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">BERT</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">PyTorch</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">OCR</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="bg-dark rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-primary/30 to-secondary/30">
+                        <img src="https://images.unsplash.com/photo-1592210454359-9043f067919b?w=800&h=600&fit=crop" alt="Satellite Image Segmentation" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Satellite Image Segmentation</h3>
+                        <p class="text-gray-400 mb-4">Deep learning-based model to segment satellite images and classify different land cover types using U-Net CNN architecture.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">Python</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">TensorFlow</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">U-Net</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">OpenCV</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="bg-dark rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all duration-300 card-hover">
+                    <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-primary/30 to-secondary/30">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&h=600&fit=crop" alt="Online Voting System" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-gradient">Online Voting System</h3>
+                        <p class="text-gray-400 mb-4">Secure web-based voting platform with OTP/email authentication, admin dashboard, and live result visualization using Chart.js.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">HTML/CSS</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">JavaScript</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">Chart.js</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full border border-primary/20">MySQL</span>
+                        </div>
+                        <div class="flex gap-4">
+                            <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors">
+                                <i class="fab fa-github"></i> Code
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-gray-300 hover:text-primary transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Get In <span class="text-gradient">Touch</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-12"></div>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Let's Talk</h3>
+                    <p class="text-gray-400 mb-8">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 group">
+                            <i class="fas fa-envelope text-primary text-2xl mt-1 group-hover:scale-110 transition-transform"></i>
+                            <div>
+                                <h4 class="text-gray-300 font-medium mb-1">Email</h4>
+                                <a href="mailto:azazulhaque798@gmail.com" class="text-gray-400 hover:text-primary transition-colors">azazulhaque798@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <i class="fas fa-phone text-primary text-2xl mt-1 group-hover:scale-110 transition-transform"></i>
+                            <div>
+                                <h4 class="text-gray-300 font-medium mb-1">Phone</h4>
+                                <a href="tel:+917070280810" class="text-gray-400 hover:text-primary transition-colors">+91-7070280810</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <i class="fas fa-map-marker-alt text-primary text-2xl mt-1 group-hover:scale-110 transition-transform"></i>
+                            <div>
+                                <h4 class="text-gray-300 font-medium mb-1">Location</h4>
+                                <p class="text-gray-400">Madhopur [Motihari], Bihar, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-gray-300 mb-2 font-medium">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-dark-light border border-gray-700 rounded-lg focus:outline-none focus:border-primary transition-colors text-white" placeholder="Your Name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-300 mb-2 font-medium">Email</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-dark-light border border-gray-700 rounded-lg focus:outline-none focus:border-primary transition-colors text-white" placeholder="your.email@example.com">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-300 mb-2 font-medium">Message</label>
+                            <textarea id="message" name="message" required rows="5" class="w-full px-4 py-3 bg-dark-light border border-gray-700 rounded-lg focus:outline-none focus:border-primary transition-colors text-white resize-none" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-8 py-3 bg-gradient-to-r from-primary to-secondary rounded-lg text-white font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Resume Section -->
+    <section id="resume" class="py-20 bg-gradient-to-br from-slate-900 via-gray-900 to-zinc-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Download My <span class="text-gradient">CV</span></h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-8"></div>
+            
+            <div class="bg-dark rounded-2xl p-8 md:p-12 border border-gray-800 hover:border-primary/50 transition-all duration-300">
+                <div class="mb-8">
+                    <div class="w-24 h-24 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-file-pdf text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-gradient">AZAZUL HAQUE</h3>
+                    <p class="text-gray-400 text-lg mb-6">Computer Science Student | AI/ML Enthusiast | Web Developer</p>
+                    <p class="text-gray-300 max-w-2xl mx-auto">
+                        Download my comprehensive CV to learn more about my education, skills, projects, and achievements. 
+                        Perfect for recruiters and employers who want detailed information about my background.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="text-left">
+                        <h4 class="text-lg font-semibold text-primary mb-3">What's Included:</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check text-primary"></i>
+                                Complete Education Details
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check text-primary"></i>
+                                Technical Skills & Certifications
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check text-primary"></i>
+                                Project Descriptions & Technologies
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check text-primary"></i>
+                                Achievements & Awards
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-check text-primary"></i>
+                                Contact Information
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="text-left">
+                        <h4 class="text-lg font-semibold text-secondary mb-3">File Details:</h4>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-file-pdf text-red-500"></i>
+                                PDF Format
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-mobile-alt text-blue-500"></i>
+                                Mobile Friendly
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-print text-green-500"></i>
+                                Print Ready
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-shield-alt text-purple-500"></i>
+                                Professional Layout
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fas fa-clock text-orange-500"></i>
+                                Updated 2025
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#" id="downloadResume" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full text-white font-semibold hover:shadow-lg hover:shadow-primary/50 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                        <i class="fas fa-download"></i>
+                        Download CV PDF
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border-2 border-primary rounded-full text-primary font-semibold hover:bg-primary hover:text-white transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                        <i class="fas fa-envelope"></i>
+                        Contact Me Instead
+                    </a>
+                </div>
+
+                <div class="mt-8 text-gray-400 text-sm">
+                    <p>📧 For any questions about my CV or background, feel free to reach out!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-light py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center justify-center space-y-4">
+                <div class="flex gap-6">
+                    <a href="https://github.com" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="https://linkedin.com" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                        <i class="fab fa-linkedin text-2xl"></i>
+                    </a>
+                    <a href="https://twitter.com" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                    <span>Made with</span>
+                    <i class="fas fa-heart text-red-500 animate-pulse"></i>
+                    <span>by AZAZUL HAQUE</span>
+                </div>
+                <div class="text-gray-500 text-sm">© 2024 All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark', 'backdrop-blur', 'shadow-lg');
+                navbar.style.backgroundColor = 'rgba(15, 23, 42, 0.95)';
+            } else {
+                navbar.classList.remove('bg-dark', 'backdrop-blur', 'shadow-lg');
+                navbar.style.backgroundColor = 'transparent';
+            }
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Resume download functionality
+        document.getElementById('downloadResume').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open('https://drive.google.com/file/d/1KOWx673Ye3nlbSLoiikLsESuyUcAOuBy/view?usp=drive_link', '_blank');
+        });
+    </script>
+</body>
+</html>
+
